@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK City Hospital - Patient Information System</title>
+  <link href="asset/style.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+  <!-- Navigation bar (hidden on login screen) -->
+  <nav id="topnav" class="navbar navbar-expand navbar-dark bg-dark d-none">
+    <a class="navbar-brand" href="#" data-go="dashboard">UK City Hospital</a>
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item"><a class="nav-link" href="#" data-go="dashboard">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" data-go="search">Patients</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" data-go="wards">Wards</a></li>
+      <li class="nav-item"><a class="nav-link" href="#" data-go="reports">Reports</a></li>
+    </ul>
+    <span class="navbar-text mr-3">Nurse A</span>
+    <a class="btn btn-outline-light btn-sm" href="#" data-go="login">Logout</a>
+  </nav>
+
+  <div class="container py-4">
+
+    <!-- S1 LOGIN -->
+    <section id="login" class="screen">
+      <div class="row justify-content-center">
+        <div class="col-md-5">
+          <div class="card mt-5">
+            <div class="card-header text-center">
+              <h4 class="mb-0">UK City Hospital</h4>
+            </div>
+            <div class="card-body">
+              <p class="text-center text-muted">Patient Information System</p>
+              <form data-submit="dashboard">
+                <div class="form-group">
+                  <label for="user">Username</label>
+                  <input type="text" class="form-control" id="user" value="staff01" required>
+                </div>
+                <div class="form-group">
+                  <label for="pass">Password</label>
+                  <input type="password" class="form-control" id="pass" value="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2 DASHBOARD -->
+    <section id="dashboard" class="screen d-none">
+      <h3 class="mb-4">Dashboard</h3>
+      <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="card text-center">
+            <div class="card-body">
+              <h2>12</h2>
+              <p class="mb-0">Admissions today</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-center">
+            <div class="card-body">
+              <h2>8</h2>
+              <p class="mb-0">Discharges today</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-center">
+            <div class="card-body">
+              <h2>15</h2>
+              <p class="mb-0">Free beds</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">Quick actions</div>
+        <div class="card-body">
+          <button class="btn btn-primary mr-2" data-go="search">Search patient</button>
+          <button class="btn btn-primary mr-2" data-go="admission">New admission</button>
+          <button class="btn btn-secondary mr-2" data-go="wards">Ward / bed overview</button>
+          <button class="btn btn-secondary" data-go="reports">Reports</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3 SEARCH PATIENT -->
+    <section id="search" class="screen d-none">
+      <h3 class="mb-4">Search patient</h3>
+      <div class="card mb-4">
+        <div class="card-body">
+          <form id="searchForm">
+            <div class="form-row">
+              <div class="form-group col-md-5">
+                <label>Patient ID or name</label>
+                <input type="text" class="form-control" value="Smith">
+              </div>
+              <div class="form-group col-md-4">
+                <label>Date of birth</label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="form-group col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary mr-2">Search</button>
+                <button type="button" class="btn btn-outline-secondary" data-go="admission">New patient</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <table class="table table-bordered table-striped bg-white">
+        <thead class="thead-light">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Date of birth</th>
+            <th>Last admission</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>P001</td>
+            <td>John Smith</td>
+            <td>12/03/1980</td>
+            <td>02/2026</td>
+            <td><button class="btn btn-sm btn-primary" data-go="record">Select</button></td>
+          </tr>
+          <tr>
+            <td>P017</td>
+            <td>Anna Smith</td>
+            <td>05/07/1992</td>
+            <td>None</td>
+            <td><button class="btn btn-sm btn-primary" data-go="record">Select</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- S4 ADMISSION FORM -->
+    <section id="admission" class="screen d-none">
+      <h3 class="mb-4">Patient registration / admission</h3>
+      <form data-submit="record">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card mb-3">
+              <div class="card-header">Personal details</div>
+              <div class="card-body">
+                <div class="form-group"><label>Full name *</label><input type="text" class="form-control" required>
+                </div>
+                <div class="form-group"><label>Date of birth *</label><input type="date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label>Gender</label>
+                  <select class="form-control">
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>Address</label><input type="text" class="form-control"></div>
+                <div class="form-group"><label>Phone</label><input type="text" class="form-control"></div>
+                <div class="form-group"><label>Next of kin (name and phone)</label><input type="text"
+                    class="form-control"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card mb-3">
+              <div class="card-header">Medical and admission details</div>
+              <div class="card-body">
+                <div class="form-group"><label>Known drug allergies</label><input type="text" class="form-control"
+                    placeholder="e.g. Penicillin"></div>
+                <div class="form-group"><label>Medical history</label><textarea class="form-control"
+                    rows="2"></textarea></div>
+                <div class="form-group"><label>Current medication</label><input type="text" class="form-control"></div>
+                <div class="form-group">
+                  <label>Ward</label>
+                  <select class="form-control">
+                    <option>Cardiology</option>
+                    <option>Surgery</option>
+                    <option>Orthopaedics</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Bed</label>
+                  <select class="form-control">
+                    <option>C-02 (free)</option>
+                    <option>C-04 (free)</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>Admission date</label><input type="date" class="form-control"
+                    value="2026-12-12"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-secondary" data-go="search">Cancel</button>
+      </form>
+    </section>
+
+    <!-- S5 PATIENT RECORD -->
+    <section id="record" class="screen d-none">
+      <h3 class="mb-3">Patient record: John Smith (P001)</h3>
+      <div class="alert alert-danger"><strong>Allergy alert:</strong> Penicillin</div>
+      <div class="row">
+        <div class="col-md-6">
+          <table class="table table-bordered bg-white">
+            <thead class="thead-light">
+              <tr>
+                <th colspan="2">Personal details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Date of birth</td>
+                <td>12/03/1980</td>
+              </tr>
+              <tr>
+                <td>Gender</td>
+                <td>Male</td>
+              </tr>
+              <tr>
+                <td>Address</td>
+                <td>12 High Street, Kent</td>
+              </tr>
+              <tr>
+                <td>Phone</td>
+                <td>07123 456789</td>
+              </tr>
+              <tr>
+                <td>Next of kin</td>
+                <td>Mary Smith</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6">
+          <table class="table table-bordered bg-white">
+            <thead class="thead-light">
+              <tr>
+                <th colspan="3">Admission history</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>02/2026</td>
+                <td>Cardiology</td>
+                <td>Discharged</td>
+              </tr>
+              <tr>
+                <td>12/12/2026</td>
+                <td>Cardiology</td>
+                <td>Current</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <button class="btn btn-secondary mr-2" data-go="admission">Edit</button>
+      <button class="btn btn-primary mr-2" data-go="chart">Open chart</button>
+      <button class="btn btn-danger" data-go="discharge">Discharge</button>
+    </section>
+
+    <!-- S6 PATIENT CHART -->
+    <section id="chart" class="screen d-none">
+      <h3 class="mb-3">Patient chart: John Smith (P001)</h3>
+      <p>Ward: Cardiology | Bed: C-02 | <span class="badge badge-danger">Allergy: Penicillin</span></p>
+      <table class="table table-bordered table-sm bg-white">
+        <thead class="thead-light">
+          <tr>
+            <th>Date / time</th>
+            <th>Temp (C)</th>
+            <th>Blood pressure</th>
+            <th>Medication given</th>
+            <th>Notes</th>
+            <th>Updated by</th>
+          </tr>
+        </thead>
+        <tbody id="chartRows">
+          <tr>
+            <td>12/12 08:00</td>
+            <td>37.2</td>
+            <td>120/80</td>
+            <td>Aspirin 75mg</td>
+            <td>Stable</td>
+            <td>Nurse A</td>
+          </tr>
+          <tr>
+            <td>12/12 14:00</td>
+            <td>37.8</td>
+            <td>125/85</td>
+            <td>None</td>
+            <td>Mild fever</td>
+            <td>Nurse B</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card mb-3">
+        <div class="card-header">New entry</div>
+        <div class="card-body">
+          <form id="chartForm">
+            <div class="form-row">
+              <div class="col-md-2"><input type="text" class="form-control" id="cTemp" placeholder="Temp" required>
+              </div>
+              <div class="col-md-2"><input type="text" class="form-control" id="cBp" placeholder="BP" required></div>
+              <div class="col-md-3"><input type="text" class="form-control" id="cMed" placeholder="Medication"></div>
+              <div class="col-md-3"><input type="text" class="form-control" id="cNote" placeholder="Notes"></div>
+              <div class="col-md-2"><button type="submit" class="btn btn-primary btn-block">Add entry</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <button class="btn btn-secondary" data-go="record">Back to record</button>
+    </section>
+
+    <!-- S7 DISCHARGE -->
+    <section id="discharge" class="screen d-none">
+      <h3 class="mb-3">Discharge patient: John Smith (P001)</h3>
+      <div class="card">
+        <div class="card-body">
+          <form data-submit="dashboard"
+            data-msg="Patient discharged. Chart closed and record archived. Bed C-02 is now free.">
+            <div class="form-group"><label>Discharge date</label><input type="date" class="form-control"
+                value="2026-12-20" required></div>
+            <div class="form-group">
+              <label>Condition at discharge</label>
+              <select class="form-control">
+                <option>Recovered</option>
+                <option>Improved</option>
+                <option>Transferred</option>
+                <option>Deceased</option>
+              </select>
+            </div>
+            <div class="form-group"><label>After-care instructions</label><textarea class="form-control"
+                rows="3"></textarea></div>
+            <p class="text-muted">Bed C-02 will be set to Free after confirmation.</p>
+            <button type="submit" class="btn btn-danger">Confirm discharge</button>
+            <button type="button" class="btn btn-secondary" data-go="record">Cancel</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8 WARD / BED OVERVIEW -->
+    <section id="wards" class="screen d-none">
+      <h3 class="mb-4">Ward / bed overview</h3>
+      <div class="form-row mb-3">
+        <div class="col-md-4">
+          <select class="form-control">
+            <option>Cardiology</option>
+            <option>Surgery</option>
+            <option>Orthopaedics</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <select class="form-control">
+            <option>All beds</option>
+            <option>Free</option>
+            <option>Occupied</option>
+          </select>
+        </div>
+      </div>
+      <table class="table table-bordered bg-white">
+        <thead class="thead-light">
+          <tr>
+            <th>Bed</th>
+            <th>Status</th>
+            <th>Patient</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>C-01</td>
+            <td><span class="badge badge-secondary">Occupied</span></td>
+            <td>John Smith</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>C-02</td>
+            <td><span class="badge badge-success">Free</span></td>
+            <td>None</td>
+            <td><button class="btn btn-sm btn-primary" data-go="admission">Assign bed</button></td>
+          </tr>
+          <tr>
+            <td>C-03</td>
+            <td><span class="badge badge-secondary">Occupied</span></td>
+            <td>M. Brown</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- S9 REPORTS -->
+    <section id="reports" class="screen d-none">
+      <h3 class="mb-4">Reports</h3>
+      <div class="card mb-4">
+        <div class="card-body">
+          <form id="reportForm">
+            <div class="form-row">
+              <div class="form-group col-md-3">
+                <label>Report type</label>
+                <select class="form-control">
+                  <option>Admissions and discharges</option>
+                  <option>Bed occupancy</option>
+                </select>
+              </div>
+              <div class="form-group col-md-3">
+                <label>Ward</label>
+                <select class="form-control">
+                  <option>All wards</option>
+                  <option>Cardiology</option>
+                  <option>Surgery</option>
+                </select>
+              </div>
+              <div class="form-group col-md-2"><label>From</label><input type="date" class="form-control"
+                  value="2026-12-01"></div>
+              <div class="form-group col-md-2"><label>To</label><input type="date" class="form-control"
+                  value="2026-12-12"></div>
+              <div class="form-group col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary mr-2">Generate</button>
+                <button type="button" class="btn btn-outline-secondary" onclick="window.print()">Export</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <table class="table table-bordered bg-white">
+        <thead class="thead-light">
+          <tr>
+            <th>Ward</th>
+            <th>Admitted</th>
+            <th>Discharged</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cardiology</td>
+            <td>34</td>
+            <td>29</td>
+          </tr>
+          <tr>
+            <td>Surgery</td>
+            <td>21</td>
+            <td>25</td>
+          </tr>
+          <tr>
+            <td>Orthopaedics</td>
+            <td>15</td>
+            <td>14</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <script>
+    function show(id) {
+      document.querySelectorAll('.screen').forEach(function (s) { s.classList.add('d-none'); });
+      document.getElementById(id).classList.remove('d-none');
+      document.getElementById('topnav').classList.toggle('d-none', id === 'login');
+      window.scrollTo(0, 0);
+    }
+    document.querySelectorAll('[data-go]').forEach(function (el) {
+      el.addEventListener('click', function (e) { e.preventDefault(); show(el.getAttribute('data-go')); });
+    });
+    document.querySelectorAll('form[data-submit]').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (f.getAttribute('data-msg')) { alert(f.getAttribute('data-msg')); }
+        show(f.getAttribute('data-submit'));
+      });
+    });
+    document.getElementById('searchForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    document.getElementById('reportForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    document.getElementById('chartForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var now = new Date();
+      var t = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + ' ' +
+        ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+      var tr = document.createElement('tr');
+      [t, cTemp.value, cBp.value, cMed.value || 'None', cNote.value, 'Nurse A'].forEach(function (v) {
+        var td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+      });
+      document.getElementById('chartRows').appendChild(tr);
+      e.target.reset();
+    });
+  </script>
+</body>
+
+</html>
